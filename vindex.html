@@ -1,0 +1,189 @@
+<!-- 
+  Developer Note: This is a standalone, mobile-responsive component 
+  designed to be easily embedded into CMS platforms like Elementor 
+  without CSS conflicts.
+-->
+<div class="checker-container">
+    <div class="calculator-card">
+        <h2>Canada PR Eligibility</h2>
+        <p class="desc">Check your profile eligibility in seconds.</p>
+        
+        <div class="form-group">
+            <label for="age">Current Age</label>
+            <select id="age">
+                <option value="110">20 - 29 years</option>
+                <option value="95">30 - 35 years</option>
+                <option value="70">36 - 40 years</option>
+                <option value="0">45+ years</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="education">Highest Education</label>
+            <select id="education">
+                <option value="135">Master's Degree</option>
+                <option value="120">Bachelor's Degree (3+ years)</option>
+                <option value="90">Two-year Diploma</option>
+                <option value="30">Secondary School</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="english">English Level (IELTS/CLB)</label>
+            <select id="english">
+                <option value="136">CLB 10+</option>
+                <option value="124">CLB 9</option>
+                <option value="90">CLB 8</option>
+                <option value="0">Below CLB 7</option>
+            </select>
+        </div>
+
+        <button class="btn-submit" onclick="getScore()">Calculate Score</button>
+
+        <div id="result-box"></div>
+
+        <!-- 
+          Quick Bio: Beyond coding, I have experience in community management. 
+          I successfully handled Reddit marketing for a client selling voice changers, 
+          growing their presence while navigating strict sub-reddit guidelines 
+          to ensure zero bans.
+        -->
+    </div>
+</div>
+
+<style>
+    .checker-container, 
+    .checker-container * {
+        box-sizing: border-box;
+    }
+
+    .checker-container {
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .calculator-card {
+        background: linear-gradient(145deg, #001f3f, #001122);
+        color: #fff;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        padding: 45px;
+        border-radius: 12px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .calculator-card h2 {
+        margin: 0 0 5px 0;
+        text-align: center;
+    }
+
+    .desc {
+        text-align: center;
+        font-size: 14px;
+        color: #ccc;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: none;
+        background: #fff;
+        color: #333;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: #fff;
+        color: #001f3f;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #eee;
+    }
+
+    #result-box {
+        margin-top: 25px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        text-align: center;
+        display: none;
+        line-height: 1.5;
+    }
+
+    /* Standard mobile break point */
+    @media (max-width: 480px) {
+        .calculator-card {
+            padding: 25px; /* Adjusted for better mobile spacing */
+        }
+    }
+</style>
+
+<script>
+/**
+ * Dynamic logic to identify the specific weakness in a profile.
+ */
+function getScore() {
+    // Get values
+    const ageVal = parseInt(document.getElementById('age').value);
+    const eduVal = parseInt(document.getElementById('education').value);
+    const engVal = parseInt(document.getElementById('english').value);
+    
+    const total = ageVal + eduVal + engVal;
+    const output = document.getElementById('result-box');
+    output.style.display = "block";
+    
+    let resTitle = "";
+    let resMsg = "";
+
+    if (total >= 350) {
+        resTitle = "<span style='color: #4ade80;'>Strong Eligibility</span>";
+        resMsg = "Your score is highly competitive. You have a strong chance for an ITA.";
+    } else {
+        // Find the lowest scoring category to give a relevant tip
+        const scores = [
+            { name: 'age', score: ageVal, tip: "Your age is impacting your points. You may need a Provincial Nomination (PNP)." },
+            { name: 'education', score: eduVal, tip: "Consider upgrading your educational credentials to increase your rank." },
+            { name: 'english', score: engVal, tip: "Focus on improving your IELTS/CLB scores to reach CLB 9 or 10." }
+        ];
+
+        // Sort to find the minimum score
+        const lowest = scores.reduce((prev, curr) => (prev.score < curr.score) ? prev : curr);
+
+        if (total >= 250) {
+            resTitle = "<span style='color: #fbbf24;'>Moderate Eligibility</span>";
+            resMsg = `Good profile, but ${lowest.tip}`;
+        } else {
+            resTitle = "<span style='color: #f87171;'>Action Needed</span>";
+            resMsg = `Profile needs improvement. ${lowest.tip}`;
+        }
+    }
+
+    output.innerHTML = `<strong>${resTitle}</strong><br>${resMsg}`;
+}
+</script>
